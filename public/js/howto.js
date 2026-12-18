@@ -38,7 +38,7 @@ function script() {
   throw new Error('no tutorial board');
 }
 
-function miniBoard(stage, b, size = 22) {
+function miniBoard(stage, b, size = 29) {
   const board = el('div', 'board playing', stage);
   board.style.setProperty('--cols', W);
   board.style.setProperty('--cell-size', `${size}px`);
@@ -79,9 +79,8 @@ export const pages = [
       const cap = caption(stage);
       return steps([1, 2.8], k => {
         v.set(k ? { open: new Set(first), pop: new Set(first) } : {});
-        ptr.to(v.cells[b.start], { press: k === 0 });
         cap.set(k ? 'The numbers count touching mines' : 'Tap to open');
-      });
+      }, { ptr, tap: k => (k ? v.cells[b.start] : null) });
     },
   },
   {
@@ -95,9 +94,8 @@ export const pages = [
       const open = new Set(first);
       return steps([1.2, 2.4], k => {
         v.set({ open, flags: k ? new Set([flag]) : new Set(), pop: k ? new Set([flag]) : new Set() });
-        ptr.to(v.cells[flag], { long: k === 0 });
         cap.set(k ? 'Flagged!' : 'Long-press to flag');
-      });
+      }, { ptr, tap: k => (k ? [v.cells[flag], { long: true }] : null), lead: 0.9 });
     },
   },
   {
@@ -112,9 +110,8 @@ export const pages = [
         const open = new Set(first);
         if (k) chordOpened.forEach(i => open.add(i));
         v.set({ open, flags: new Set([flag]), pop: k ? new Set(chordOpened) : new Set() });
-        ptr.to(v.cells[chord], { press: k === 0 });
         cap.set(k ? `Opened ${chordOpened.length} square${chordOpened.length === 1 ? '' : 's'}` : 'Click the number');
-      });
+      }, { ptr, tap: k => (k ? v.cells[chord] : null) });
     },
   },
   {
@@ -127,9 +124,8 @@ export const pages = [
       const cap = caption(stage);
       return steps([1.2, 2.4], k => {
         v.set({ open: new Set(first), flags: new Set([flag]), boom: k ? boom : -1 });
-        ptr.to(v.cells[boom], { press: k === 0 });
         cap.set(k ? 'Boom!' : '');
-      });
+      }, { ptr, tap: k => (k ? v.cells[boom] : null) });
     },
   },
   {
@@ -140,7 +136,7 @@ export const pages = [
       stage.style.flexDirection = 'column';
       stage.style.gap = '0.6rem';
       const c = chips(stage, ['Classic', 'No-guess']);
-      const v = miniBoard(stage, b, 17);
+      const v = miniBoard(stage, b, 23);
       return steps([1.5, 2.5], k => {
         c.set(k);
         v.set({ start: k === 1 });
