@@ -4,6 +4,8 @@ Ad-free minesweeper with seeded boards and an optional **no-guess mode** (off by
 
 Static site (HTML/CSS/vanilla JS, no build step); board generation and the no-guess solver run client-side.
 
+An animated how-to-play guide (the `?` button or `?` key) walks through the rules on little animated boards.
+
 ## Run
 
 ```sh
@@ -23,5 +25,6 @@ npm test                       # generator + solver tests (node --test, no deps)
 | --- | --- |
 | `public/js/minesweeper.js` | Seeded PRNG, board generator, no-guess solver |
 | `public/js/main.js` | Game state, rendering, input, timer |
+| `public/js/tutorial.js`, `public/js/howto.js` | Animated how-to-play guide (shared modal + this game's scripted pages) |
 | `public/styles.css` | All styles |
 | `Dockerfile`, `nginx.conf`, `docker-compose.yml` | Container serving the static site via nginx |

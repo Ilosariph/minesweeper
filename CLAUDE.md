@@ -14,6 +14,8 @@ Static site, no backend, no build step:
 
 - **`public/js/minesweeper.js`** — pure logic: `generate(seed, {w,h,mines}, noGuess)` (deterministic via FNV-hashed seed + mulberry32), `solve(board)`, `ensureSafe`, `floodReveal`, `neighbors`.
 - **`public/js/main.js`** — all UI/game code (ES module).
+- **`public/js/tutorial.js`** — animated "How to play" modal shared by the siwi.li games (copied, keep in sync; its CSS block sits at the end of `styles.css`): pages of text + a looping scene, `steps`/`pointer`/`caption`/`chips`/`keycap` helpers. Opened by the `?` top-bar button or the `?` key; swallows all keys while open.
+- **`public/js/howto.js`** — this game's tutorial pages: scripted mini boards built with the game's own board markup/CSS (and logic where useful).
 - **`public/index.html`**, **`public/styles.css`** — markup and styles.
 
 **Key design decisions:**

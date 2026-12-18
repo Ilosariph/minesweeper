@@ -1,3 +1,5 @@
+import { pages as howtoPages } from './howto.js';
+import { createTutorial } from './tutorial.js';
 import { clampConfig, DIFFICULTIES, ensureSafe, floodReveal, generate, neighbors, randomSeed } from './minesweeper.js';
 
 const $ = s => document.querySelector(s);
@@ -443,3 +445,6 @@ function launchConfetti() {
 }
 
 loadGame();
+
+// ── How to play ──
+const tutorial = createTutorial({ pages: howtoPages, button: $('#helpBtn') });
