@@ -1,5 +1,6 @@
 import { pages as howtoPages } from './howto.js';
 import { createTutorial } from './tutorial.js';
+import { t } from './i18n.js';
 import { clampConfig, DIFFICULTIES, ensureSafe, floodReveal, generate, neighbors, randomSeed } from './minesweeper.js';
 
 const $ = s => document.querySelector(s);
@@ -119,7 +120,7 @@ function loadGame() {
   flags = 0;
   $('#seedInput').value = board.seed;
   const label = difficulty === 'custom' ? `${board.w}&times;${board.h}, ${board.mines}` : $('#diffSelect').selectedOptions[0].text;
-  $('#seedDisplay').innerHTML = `seed: <code></code> &middot; ${label} &middot; ${noGuess ? 'no-guess' : 'classic'}`;
+  $('#seedDisplay').innerHTML = `${t('seed')}: <code></code> &middot; ${label} &middot; ${noGuess ? t('no-guess') : t('classic')}`;
   $('#seedDisplay code').textContent = board.seed;
   $('#timerDisplay').textContent = '0:00';
   updateNote();
@@ -130,9 +131,9 @@ function loadGame() {
 function updateNote() {
   let note = '';
   if (status === 'ready') {
-    if (!noGuess) note = 'first click is always safe';
-    else if (board.guaranteed) note = 'start at the circle';
-    else note = 'too dense for no-guess — may need a guess';
+    if (!noGuess) note = t('first click is always safe');
+    else if (board.guaranteed) note = t('start at the circle');
+    else note = t('too dense for no-guess — may need a guess');
   }
   $('#noteDisplay').textContent = note;
 }
@@ -347,7 +348,7 @@ function lose(i) {
   wrap.classList.remove('shake');
   void wrap.offsetWidth;
   wrap.classList.add('shake');
-  $('#gameOverSeedInfo').textContent = `seed: ${board.seed} · ${formatTime(elapsed())}`;
+  $('#gameOverSeedInfo').textContent = `${t('seed')}: ${board.seed} · ${formatTime(elapsed())}`;
   setTimeout(() => { if (status === 'lost') $('#gameOverModal').hidden = false; }, 700);
 }
 
@@ -366,12 +367,12 @@ function win() {
     const best = parseFloat(store.get(key));
     if (!(best <= sec)) {
       store.set(key, sec);
-      extra = Number.isFinite(best) ? ' · new best!' : '';
+      extra = Number.isFinite(best) ? ` · ${t('new best!')}` : '';
     } else {
-      extra = ` · best ${formatTime(best)}`;
+      extra = ` · ${t('best {time}', { time: formatTime(best) })}`;
     }
   }
-  $('#winBanner').innerHTML = `Cleared!<small>${formatTime(sec)}${extra}</small>`;
+  $('#winBanner').innerHTML = `${t('Cleared!')}<small>${formatTime(sec)}${extra}</small>`;
   $('#winBanner').classList.add('show');
   launchConfetti();
 }
